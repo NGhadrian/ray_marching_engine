@@ -27,6 +27,8 @@
 #define MAJOR_VERS 4
 #define MINOR_VERS 6
 
+#define ALLOW_UNUSED    __attribute__((unused))
+
 typedef unsigned int            uint;
 typedef unsigned long int       ulint;
 typedef unsigned char           uchar;

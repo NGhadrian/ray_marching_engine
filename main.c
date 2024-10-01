@@ -1,7 +1,8 @@
 #include "main.h"
+#include <GL/gl.h>
 
 // Cursor state
-double xMousePos = 0.f, yMousePos = 0.f;
+GLfloat xMousePos = 0.f, yMousePos = 0.f;
 int inWindow = FALSE;
 
 int
@@ -90,12 +91,10 @@ main(void)
                 glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
                 glClear(GL_COLOR_BUFFER_BIT);
 
-                float time = glfwGetTime();
-                GLuint u_time_location = glGetUniformLocation(shader_program, UNIFORM_TIME);
-                GLuint u_resolution_location =
-                        glGetUniformLocation(shader_program, UNIFORM_RESOLUTION);
-                GLuint u_mouse_location =
-                        glGetUniformLocation(shader_program, UNIFORM_MOUSE);
+                GLfloat time = (GLfloat)glfwGetTime();
+                GLint u_time_location = glGetUniformLocation(shader_program, UNIFORM_TIME);
+                GLint u_resolution_location = glGetUniformLocation(shader_program, UNIFORM_RESOLUTION);
+                GLint u_mouse_location = glGetUniformLocation(shader_program, UNIFORM_MOUSE);
 
                 glUseProgram(shader_program);
                 glUniform1f(u_time_location, time);
@@ -125,7 +124,7 @@ main(void)
 }
 
 void
-framebuffer_size_callback(GLFWwindow* window, int width, int height)
+framebuffer_size_callback(ALLOW_UNUSED GLFWwindow* window, int width, int height)
 {
         glViewport(0, 0, width, height);
 }
@@ -238,16 +237,16 @@ compile_shaders(GLuint const* const shader_program)
 }
 
 static void
-cursor_position_callback(GLFWwindow* window, double xPos, double yPos)
+cursor_position_callback(ALLOW_UNUSED GLFWwindow* window, double xPos, double yPos)
 {
         if (inWindow) {
-                xMousePos = xPos;
-                yMousePos = yPos;
+                xMousePos = (GLfloat)xPos;
+                yMousePos = (GLfloat)yPos;
         }
 }
 
 void
-cursor_enter_callback(GLFWwindow* window, int inside)
+cursor_enter_callback(ALLOW_UNUSED GLFWwindow* window, int inside)
 {
         if (inside) {
                 inWindow = TRUE;
